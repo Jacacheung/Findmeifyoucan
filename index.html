@@ -1,0 +1,550 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Now You Know Me&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.app-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 420px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-x: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 20px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.screen {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: fadeIn 0.4s ease-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.screen.active { display: flex; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Smooth transitions */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeIn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: translateY(10px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.gradient-text {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, #4F46E5 0%, #EC4899 100%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-background-clip: text;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-text-fill-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card-shadow {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Camera Viewfinder Simulation */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.viewfinder {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 300px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #111;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.viewfinder::after {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 20px; right: 20px; bottom: 20px; left: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px dashed rgba(255,255,255,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Google Sheet Style Color Picker */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.color-swatch {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid transparent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.1s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.color-swatch:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(1.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 2px 5px rgba(0,0,0,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.color-swatch.selected {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #4F46E5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(1.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-gray-100"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="app-container"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- HEADER (Persistent) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="absolute top-0 left-0 w-full p-4 flex justify-between items-center z-10 bg-white/90 backdrop-blur-sm border-b border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="font-bold text-gray-800 tracking-tight"&gt;&lt;i class="fas fa-users text-indigo-600 mr-2"&gt;&lt;/i&gt;Connect&lt;span class="text-indigo-600"&gt;App&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-bold shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i class="fas fa-star text-xs mr-1"&gt;&lt;/i&gt; &lt;span id="global-score"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- SCREEN 1: ONBOARDING / PROFILE --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="screen-setup" class="screen active pt-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-center mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-3xl font-extrabold mb-2 text-gray-900"&gt;Let's get started&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-gray-500 text-sm"&gt;Create your hidden persona. Answer 3 random questions!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="space-y-6 flex-grow overflow-y-auto pb-20 px-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Name --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2"&gt;Your Name&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="input-name" placeholder="e.g. Alex Smith" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all font-medium text-gray-800 bg-white shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Google Sheet Style Visual Clue Picker --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2"&gt;What are you wearing? (Visual Clue)&lt;/label&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Dropdown Trigger --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="color-trigger" onclick="toggleColorDropdown(event)" class="group bg-white flex flex-col items-center justify-center w-16 h-14 rounded-lg border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-all focus:ring-2 focus:ring-indigo-100 shadow-sm relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fas fa-tshirt text-gray-700 text-lg mb-1 mt-1"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="selected-color-bar" class="w-8 h-1.5 bg-gray-200 rounded-full transition-colors"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Little arrow indicator --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="absolute bottom-1 right-1 text-[8px] text-gray-400"&gt;▼&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex flex-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="color-label-display" class="text-sm font-bold text-gray-800"&gt;Select color...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-xs text-gray-400"&gt;Main outfit color&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Dropdown Menu --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="color-dropdown" class="hidden absolute top-full left-0 mt-2 p-4 bg-white rounded-xl shadow-xl border border-gray-100 z-50 w-64 card-shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-xs font-bold text-gray-400 mb-3 uppercase tracking-wider flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span&gt;Palette&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fas fa-palette text-gray-300"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-5 gap-3" id="color-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Swatches injected here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="hidden" id="input-color"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Dynamic Questions Container --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="dynamic-questions-container" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- JS will inject 3 random questions here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="startGame()" class="w-full bg-indigo-600 text-white font-bold py-4 rounded-2xl shadow-lg hover:bg-indigo-700 transform hover:scale-[1.02] transition-all flex items-center justify-center mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Start Playing &lt;i class="fas fa-arrow-right ml-2"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- SCREEN 2: THE MISSION (HUNTER) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="screen-mission" class="screen pt-20 justify-between bg-gray-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-xl font-bold text-gray-800"&gt;Your Target&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-xs font-mono bg-red-100 text-red-600 px-2 py-1 rounded animate-pulse"&gt;LIVE MISSION&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Visual Clue Card --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-white rounded-3xl p-6 mb-4 card-shadow text-center relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="absolute top-0 left-0 w-full h-2 bg-indigo-500"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4"&gt;Visual Anchor&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-center mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="mission-icon-bg" class="w-24 h-24 rounded-full flex items-center justify-center border-4 border-white shadow-sm relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fas fa-tshirt text-4xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-lg font-bold text-gray-800"&gt;Look for: &lt;span id="mission-color-text" class="text-indigo-600"&gt;Blue&lt;/span&gt;&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Conversation Clues --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-white rounded-3xl p-6 card-shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4"&gt;The Clues&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="mission-clues-container" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Dynamic clues injected here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="goToScreen('screen-verify')" class="w-full bg-gray-900 text-white font-bold py-4 rounded-2xl shadow-xl hover:bg-black transform active:scale-95 transition-all mt-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i class="fas fa-search-location mr-2"&gt;&lt;/i&gt; I Found Them!</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- SCREEN 3: VERIFY &amp; CAMERA --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="screen-verify" class="screen pt-20 bg-black text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex-grow flex flex-col items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-xl font-bold mb-4"&gt;Proof of Connection&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Simulated Camera View --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="viewfinder mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fas fa-camera text-4xl text-gray-600 mb-2"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-gray-500 text-sm"&gt;Camera Preview&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="flash" class="absolute inset-0 bg-white opacity-0 pointer-events-none"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="w-full space-y-4 px-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-xs font-bold text-gray-400 uppercase mb-2"&gt;Who is it?&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="verify-input" placeholder="Type their name..." class="w-full bg-gray-800 border border-gray-700 text-white px-4 py-3 rounded-xl focus:border-indigo-500 outline-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fas fa-user absolute right-4 top-4 text-gray-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p id="error-msg" class="text-red-400 text-sm mt-2 hidden flex items-center gap-2"&gt;&lt;i class="fas fa-exclamation-circle"&gt;&lt;/i&gt; &lt;span&gt;Incorrect name.&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-2 gap-3 mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="goToScreen('screen-mission')" class="py-4 rounded-2xl font-bold text-gray-400 hover:text-white hover:bg-gray-800 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Cancel</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="takeSnapshot()" class="bg-white text-black font-bold py-4 rounded-2xl shadow-lg hover:bg-gray-200 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i class="fas fa-camera mr-2"&gt;&lt;/i&gt; Snap &amp; Verify</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- SCREEN 4: SUCCESS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="screen-success" class="screen pt-20 items-center justify-center text-center relative overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Confetti Background --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="absolute top-10 left-10 text-4xl text-indigo-500"&gt;●&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="absolute top-20 right-20 text-xl text-pink-500"&gt;●&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="absolute bottom-10 left-1/2 text-2xl text-yellow-500"&gt;●&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-green-100 text-green-600 w-20 h-20 rounded-full flex items-center justify-center mb-6 shadow-sm animate-bounce"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i class="fas fa-check text-3xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-4xl font-extrabold text-gray-900 mb-2 gradient-text"&gt;Awesome!&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-gray-500 mb-8 text-lg"&gt;You connected with &lt;strong id="success-name" class="text-gray-900"&gt;Name&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Verification Feedback --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-green-50 rounded-xl p-4 mb-6 text-left border border-green-100 w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-xs font-bold text-green-800 uppercase mb-2"&gt;Verified Traits:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;ul id="success-traits-list" class="text-sm text-green-700 space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- JS populates this --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white p-4 rounded-2xl w-full mb-6 card-shadow border border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-sm text-gray-400 font-bold uppercase tracking-widest mb-1"&gt;Points Earned&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-4xl font-black text-indigo-600"&gt;+100&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="nextRound()" class="w-full bg-indigo-600 text-white font-bold py-4 rounded-2xl shadow-lg hover:bg-indigo-700 transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Find Next Person &lt;i class="fas fa-arrow-right ml-2"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 1. CONFIGURATION DATA ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const colors = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "Blue", bg: "bg-blue-500", text: "text-blue-600", border: "border-blue-200" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "Red", bg: "bg-red-500", text: "text-red-600", border: "border-red-200" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "White", bg: "bg-gray-100", text: "text-gray-600", border: "border-gray-300" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "Black", bg: "bg-gray-900", text: "text-gray-900", border: "border-gray-700" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "Green", bg: "bg-green-500", text: "text-green-600", border: "border-green-200" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "Purple", bg: "bg-purple-500", text: "text-purple-600", border: "border-purple-200" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "Yellow", bg: "bg-yellow-400", text: "text-yellow-600", border: "border-yellow-200" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "Pink", bg: "bg-pink-500", text: "text-pink-600", border: "border-pink-200" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "Orange", bg: "bg-orange-500", text: "text-orange-600", border: "border-orange-200" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "Multi", bg: "bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500", text: "text-purple-600", border: "border-purple-200" }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const questionsPool = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: "food", label: "Favorite Comfort Food", icon: "fa-utensils", color: "text-orange-500", bg: "bg-orange-100", options: ["Pizza", "Sushi", "Burgers", "Tacos", "Pasta", "Salad", "Chocolate"] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: "month", label: "Birth Month", icon: "fa-calendar-alt", color: "text-purple-500", bg: "bg-purple-100", options: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: "pet", label: "Cat or Dog Person?", icon: "fa-paw", color: "text-yellow-500", bg: "bg-yellow-100", options: ["Dog Person", "Cat Person", "Both!", "Neither"] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: "superpower", label: "Desired Superpower", icon: "fa-bolt", color: "text-blue-500", bg: "bg-blue-100", options: ["Flight", "Invisibility", "Teleportation", "Time Travel", "Strength"] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: "season", label: "Favorite Season", icon: "fa-sun", color: "text-green-500", bg: "bg-green-100", options: ["Summer", "Winter", "Autumn", "Spring"] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: "hobby", label: "Weekend Activity", icon: "fa-gamepad", color: "text-pink-500", bg: "bg-pink-100", options: ["Gaming", "Hiking", "Reading", "Sleeping", "Cooking"] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: "drink", label: "Coffee or Tea?", icon: "fa-mug-hot", color: "text-amber-700", bg: "bg-amber-100", options: ["Coffee", "Tea", "Water", "Soda"] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: "vacation", label: "Dream Vacation", icon: "fa-plane", color: "text-cyan-500", bg: "bg-cyan-100", options: ["Beach", "Mountains", "City Trip", "Staycation"] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: "music", label: "Music Genre", icon: "fa-music", color: "text-indigo-500", bg: "bg-indigo-100", options: ["Pop", "Rock", "Hip Hop", "Jazz", "Classical"] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: "movie", label: "Movie Genre", icon: "fa-film", color: "text-red-500", bg: "bg-red-100", options: ["Action", "Comedy", "Horror", "Sci-Fi", "Drama"] }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// MOCK DB</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const bots = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "Sarah", color: "Red", traits: { food: "Sushi", month: "October", pet: "Cat Person", superpower: "Flight", season: "Autumn", hobby: "Reading", drink: "Tea", vacation: "City Trip", music: "Pop", movie: "Drama" } },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "Mike", color: "Blue", traits: { food: "Burgers", month: "January", pet: "Dog Person", superpower: "Strength", season: "Winter", hobby: "Gaming", drink: "Coffee", vacation: "Mountains", music: "Rock", movie: "Action" } },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "Jessica", color: "White", traits: { food: "Pizza", month: "May", pet: "Both!", superpower: "Invisibility", season: "Spring", hobby: "Hiking", drink: "Water", vacation: "Beach", music: "Hip Hop", movie: "Comedy" } },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "David", color: "Black", traits: { food: "Tacos", month: "August", pet: "Dog Person", superpower: "Teleportation", season: "Summer", hobby: "Cooking", drink: "Coffee", vacation: "Beach", music: "Jazz", movie: "Sci-Fi" } },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "Emily", color: "Green", traits: { food: "Salad", month: "December", pet: "Neither", superpower: "Time Travel", season: "Winter", hobby: "Sleeping", drink: "Tea", vacation: "Staycation", music: "Classical", movie: "Horror" } },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ name: "Alex", color: "Multi", traits: { food: "Chocolate", month: "March", pet: "Cat Person", superpower: "Teleportation", season: "Spring", hobby: "Gaming", drink: "Soda", vacation: "City Trip", music: "Pop", movie: "Action" } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 2. APP STATE ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let gameState = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score: 0,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>currentBot: null,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>activeQuestions: [], // The 3 questions selected for this session</p>
+<p class="p1"><span class="Apple-converted-space">        </span>foundBots: [] // Track who we found to avoid repeats</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 3. INITIALIZATION ---</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Run on load</p>
+<p class="p1"><span class="Apple-converted-space">    </span>(function init() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderColorPicker();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>selectRandomQuestions();</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Close dropdown when clicking outside</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('click', function(event) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dropdown = document.getElementById('color-dropdown');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const trigger = document.getElementById('color-trigger');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!trigger.contains(event.target) &amp;&amp; !dropdown.contains(event.target)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dropdown.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>})();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderColorPicker() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const container = document.getElementById('color-grid');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>container.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>colors.forEach(c =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const swatch = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>swatch.className = `color-swatch shadow-sm ${c.bg}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>swatch.title = c.name;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>swatch.onclick = (e) =&gt; selectColor(c, swatch);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.appendChild(swatch);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function toggleColorDropdown(e) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e) e.stopPropagation();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dropdown = document.getElementById('color-dropdown');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>dropdown.classList.toggle('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function selectColor(colorObj, swatchEl) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Hide dropdown</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('color-dropdown').classList.add('hidden');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Update Hidden Input</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('input-color').value = colorObj.name;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Update Bar under icon</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const bar = document.getElementById('selected-color-bar');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Remove old color classes</p>
+<p class="p1"><span class="Apple-converted-space">        </span>bar.className = `w-8 h-1.5 rounded-full transition-colors ${colorObj.bg}`;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Update Label</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const label = document.getElementById('color-label-display');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label.innerText = colorObj.name;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label.className = `text-sm font-bold ${colorObj.text}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Reset and set selected state in dropdown for visual feedback next time</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.color-swatch').forEach(s =&gt; s.classList.remove('selected'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(swatchEl) swatchEl.classList.add('selected');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function selectRandomQuestions() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Shuffle and pick 3</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const shuffled = [...questionsPool].sort(() =&gt; 0.5 - Math.random());</p>
+<p class="p1"><span class="Apple-converted-space">        </span>gameState.activeQuestions = shuffled.slice(0, 3);</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const container = document.getElementById('dynamic-questions-container');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>container.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>gameState.activeQuestions.forEach(q =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const div = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const optionsHtml = q.options.map(opt =&gt; `&lt;option value="${opt}"&gt;${opt}&lt;/option&gt;`).join('');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>div.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1"&gt;${q.label}&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fas ${q.icon} ${q.color}"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select id="input-${q.id}" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-indigo-500 outline-none text-gray-700 appearance-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="" disabled selected&gt;Select...&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>${optionsHtml}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.appendChild(div);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 4. GAME FUNCTIONS ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function startGame() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Validate</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const name = document.getElementById('input-name').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const color = document.getElementById('input-color').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let missing = false;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(!name || !color) missing = true;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>gameState.activeQuestions.forEach(q =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(!document.getElementById(`input-${q.id}`).value) missing = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(missing) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert("Please answer all questions to build your profile!");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>assignTarget();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>goToScreen('screen-mission');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function assignTarget() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Filter out found bots</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const availableBots = bots.filter(b =&gt; !gameState.foundBots.includes(b.name));</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(availableBots.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert("Wow! You found everyone in the room! Game Over (Win).");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Reset for demo purposes</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gameState.foundBots = [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>assignTarget();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const randomIndex = Math.floor(Math.random() * availableBots.length);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const bot = availableBots[randomIndex];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>gameState.currentBot = bot;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Render Mission UI ---</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 1. Visual Clue</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Find color config or default to first one</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const colorConfig = colors.find(c =&gt; c.name === bot.color) || colors[0];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('mission-color-text').innerText = bot.color;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('mission-color-text').className = `font-bold ${colorConfig.text}`;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const iconBg = document.getElementById('mission-icon-bg');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Handle white/multi distinct styling if needed, but general bg class works well</p>
+<p class="p1"><span class="Apple-converted-space">        </span>iconBg.className = `w-24 h-24 rounded-full flex items-center justify-center border-4 border-white shadow-sm relative ${colorConfig.bg} ${colorConfig.text.replace('text-', 'text-white ')}`;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 2. Trait Clues (Show 2 random ones from the ACTIVE set)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const cluesContainer = document.getElementById('mission-clues-container');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cluesContainer.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Pick 2 random questions from the active session</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const clueQuestions = [...gameState.activeQuestions].sort(() =&gt; 0.5 - Math.random()).slice(0, 2);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>clueQuestions.forEach(q =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const answer = bot.traits[q.id];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const div = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>div.className = "flex items-start";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>div.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="${q.bg} p-2 rounded-lg ${q.color} mr-3"&gt;&lt;i class="fas ${q.icon}"&gt;&lt;/i&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-xs text-gray-400 uppercase font-bold"&gt;${q.label}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="font-bold text-gray-800 text-lg"&gt;${answer}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cluesContainer.appendChild(div);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Add spacer if not last</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(q !== clueQuestions[clueQuestions.length-1]) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const spacer = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>spacer.className = "border-t border-gray-100 my-2";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cluesContainer.appendChild(spacer);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Clear Verify Screen</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('verify-input').value = "";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('error-msg').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function takeSnapshot() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const inputName = document.getElementById('verify-input').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const targetName = gameState.currentBot.name;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const errorMsg = document.getElementById('error-msg');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Flash Effect</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const flash = document.getElementById('flash');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>flash.style.opacity = '1';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; flash.style.opacity = '0', 100);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (inputName.toLowerCase() === targetName.toLowerCase()) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// SUCCESS</p>
+<p class="p1"><span class="Apple-converted-space">                </span>gameState.score += 100;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>gameState.foundBots.push(targetName); // Add to found list</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('global-score').innerText = gameState.score;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('success-name').innerText = targetName;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Show verified traits on success screen</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const list = document.getElementById('success-traits-list');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>list.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>gameState.activeQuestions.slice(0,2).forEach(q =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                   </span>list.innerHTML += `&lt;li&gt;&lt;i class="fas fa-check text-xs mr-2"&gt;&lt;/i&gt;${q.label}: &lt;b&gt;${gameState.currentBot.traits[q.id]}&lt;/b&gt;&lt;/li&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>goToScreen('screen-success');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// ERROR</p>
+<p class="p1"><span class="Apple-converted-space">                </span>errorMsg.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>errorMsg.innerHTML = `&lt;i class="fas fa-exclamation-circle"&gt;&lt;/i&gt; &lt;span&gt;That's not &lt;b&gt;${inputName}&lt;/b&gt;. Try: &lt;i&gt;${targetName}&lt;/i&gt; (Demo Hint)&lt;/span&gt;`;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Shake input</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const input = document.getElementById('verify-input');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>input.classList.add('border-red-500', 'bg-red-50');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; input.classList.remove('border-red-500', 'bg-red-50'), 500);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, 300);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function nextRound() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>assignTarget();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>goToScreen('screen-mission');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function goToScreen(screenId) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.screen').forEach(s =&gt; s.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById(screenId).classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.scrollTo(0,0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
